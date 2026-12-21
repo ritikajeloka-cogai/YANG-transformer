@@ -58,7 +58,7 @@ public class YangApiService {
     	logger.info("init: Exited:");
     }
     
-    @PostMapping(value = "jsonToYangJson", produces="application/json; charset=UTF-8")
+    @PostMapping(value = {"jsonToYangJson", "jsonToYangJson/"}, produces="application/json; charset=UTF-8")
     public @ResponseBody String jsonToYangJson(
       HttpServletRequest request, @RequestBody String jsonRequest) throws IOException {
        
@@ -93,7 +93,7 @@ public class YangApiService {
 
     }
     
-    @PostMapping(value = "validate", produces="application/json; charset=UTF-8")
+    @PostMapping(value = {"validate", "validate/"}, produces="application/json; charset=UTF-8")
     public String validate(@RequestBody String jsonRequest) throws IOException {
        
     	JSONObject jsonResult = new JSONObject();
@@ -126,7 +126,7 @@ public class YangApiService {
 
     }
     
-    @GetMapping(value = "getMappingDetails")
+    @GetMapping(value = {"getMappingDetails", "getMappingDetails/"})
     public String getMappingDetails() {
        
     	String mappings = "";
@@ -147,7 +147,7 @@ public class YangApiService {
 
     }
     
-    @GetMapping(value = "reloadMappings")
+    @GetMapping(value = {"reloadMappings", "reloadMappings/"})
     public String reloadMappings() {
        
     	String mappings = "";

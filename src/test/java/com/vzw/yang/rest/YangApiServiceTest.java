@@ -187,4 +187,19 @@ class YangApiServiceTest {
         // Called once by transformer.reloadMappings() and once by YangApiService.reloadMappings()
         verify(transService, times(2)).getMappingDetails();
     }
+
+    @Test
+    void endpointsAcceptTrailingSlashForSpringBoot2Parity() throws Exception {
+        when(transService.getMappingDetails()).thenReturn(MAPPINGS_JSON);
+
+        mockMvc.perform(get("/yangApiService/getMappingDetails/"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("MSE_ALARMS_JUNIPER")));
+
+        mockMvc.perform(post("/yangApiService/jsonToYangJson/")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"topic\": \"MSE_ALARMS_JUNIPER\", \"jsonStr\": {\"systemId\": \"MIAM2K01-BSYS-RE0\", \"kv\": []}, \"validate\": false}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.success").value(true));
+    }
 }
