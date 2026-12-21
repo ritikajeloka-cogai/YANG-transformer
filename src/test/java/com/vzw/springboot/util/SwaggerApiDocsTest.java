@@ -1,14 +1,16 @@
 package com.vzw.springboot.util;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import org.hamcrest.Matchers;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import com.vzw.yang.util.YangTransformerService;
@@ -20,12 +22,12 @@ class SwaggerApiDocsTest {
     @Autowired
     private MockMvc mockMvc;
 
-    @MockBean(name = "yangTransformerService")
+    @MockitoBean(name = "yangTransformerService")
     private YangTransformerService transService;
 
     @Test
-    void apiDocsEndpointReturnsSwaggerJsonWithYangTransformerMetadataAndEndpoints() throws Exception {
-        mockMvc.perform(get("/v2/api-docs"))
+    void apiDocsEndpointReturnsOpenApiJsonWithYangTransformerMetadataAndEndpoints() throws Exception {
+        mockMvc.perform(get("/v3/api-docs"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.info.title").value("YANG Transformer"))
                 .andExpect(jsonPath("$.info.description").value("API reference guide for developers"))
@@ -36,8 +38,19 @@ class SwaggerApiDocsTest {
     }
 
     @Test
-    void swaggerUiHtmlEndpointReturnsOk() throws Exception {
+    void swaggerUiHtmlRedirectsToSwaggerUiIndexAndReturnsOk() throws Exception {
         mockMvc.perform(get("/swagger-ui.html"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(header().string("Location", Matchers.endsWith("/swagger-ui/index.html")));
+
+        mockMvc.perform(get("/swagger-ui/index.html"))
                 .andExpect(status().isOk());
+    }
+
+    @Test
+    void actuatorHealthEndpointReturnsUp() throws Exception {
+        mockMvc.perform(get("/actuator/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
     }
 }
