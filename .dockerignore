@@ -1,0 +1,31 @@
+# Git & CI
+.git
+.gitignore
+.github
+
+# Docker
+.dockerignore
+Dockerfile
+
+# Build artifacts & logs
+target/
+logs/
+*.log
+
+# IDE & Editor
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docs
+README.md
+Contributing.md
