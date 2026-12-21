@@ -1,16 +1,29 @@
-FROM openjdk:8-jdk-alpine
+# syntax=docker/dockerfile:1
 
-RUN addgroup -S torrera && adduser -S torrera -G torrera
-RUN mkdir logs
-RUN chgrp -R torrera logs
-RUN chown -R torrera logs
+FROM maven:3.9.9-eclipse-temurin-21-alpine AS builder
+WORKDIR /build
 
-ARG JAR_FILE=target/*.jar
-COPY ${JAR_FILE} app.jar
-RUN chgrp -R torrera /app.jar
-RUN chown -R torrera /app.jar
+COPY pom.xml ./
+RUN mvn -B dependency:go-offline
+
+COPY src ./src
+RUN mvn -B -DskipTests package
+
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+
+RUN addgroup -S torrera \
+    && adduser -S torrera -G torrera \
+    && mkdir -p /app/logs \
+    && chown -R torrera:torrera /app
+
+COPY --from=builder --chown=torrera:torrera /build/target/jtransformer-1.0.jar /app/app.jar
 
 USER torrera:torrera
 
+EXPOSE 8082
 
-ENTRYPOINT ["java","-jar","/app.jar"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+    CMD wget --no-verbose --tries=1 --spider http://localhost:8082/actuator/health || exit 1
+
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]
