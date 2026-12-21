@@ -18,7 +18,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.vzw.yang.data.JsonToYangJsonRequest;
 import com.vzw.yang.transformer.YangTransformer;
 import com.vzw.yang.util.YangTransformerService;
@@ -64,13 +63,14 @@ public class YangApiService {
        
     	JSONObject jsonResult = null;
     	
-        logger.info("YangApiService.jsonToYangJson: Entered: Request = " + jsonRequest);
+        logger.info("YangApiService.jsonToYangJson: Entered: Request length = " + lengthOf(jsonRequest));
 
         try {
 			do {
 				
 				JSONObject jsonObj = new JSONObject(jsonRequest);
 				String topic = jsonObj.getString("topic");
+				logger.info("YangApiService: topic = " + forLog(topic));
 				String jsonStr = jsonObj.getJSONObject("jsonStr").toString();
 				boolean validate = false;
 				if (jsonObj.has("validate")) {
@@ -80,7 +80,7 @@ public class YangApiService {
 				jsonResult = transformer.jsonToYangJson(topic, jsonStr, validate);
 				
 		  		// display the string
-	    		prettyPrintJson(jsonResult.toString());
+	    		logger.info("YangApiService.jsonToYangJson: Result length = " + lengthOf(jsonResult.toString()));
 
 			} while (false);
         } catch(Exception e) {
@@ -98,13 +98,14 @@ public class YangApiService {
        
     	JSONObject jsonResult = new JSONObject();
     	
-        logger.info("YangApiService.validate: Entered: Request = " + jsonRequest);
+        logger.info("YangApiService.validate: Entered: Request length = " + lengthOf(jsonRequest));
 
         try {
 			do {
 				
 				JSONObject jsonObj = new JSONObject(jsonRequest);
 				String topic = jsonObj.getString("topic");
+				logger.info("YangApiService: topic = " + forLog(topic));
 				String jsonStr = jsonObj.getJSONObject("jsonStr").toString();
 				
 				JsonToYangJsonRequest request = new JsonToYangJsonRequest();
@@ -112,7 +113,7 @@ public class YangApiService {
     			request.setJsonStr(jsonStr);
     			
     			String result = transService.validateYang(request);
-    			logger.info("validate: Validationg result: " + result);
+    			logger.info("validate: Validation result length = " + lengthOf(result));
     			jsonResult.put("Result", result);
 
 			} while (false);
@@ -135,7 +136,7 @@ public class YangApiService {
 
         try {        	
 			mappings = transService.getMappingDetails();
-	    	prettyPrintJson(mappings);
+	    	logger.info("YangApiService: Mappings length = " + lengthOf(mappings));
 
         } catch(Exception e) {
         	e.printStackTrace();
@@ -158,7 +159,7 @@ public class YangApiService {
         	transformer.reloadMappings();
         	
 			mappings = transService.getMappingDetails();
-	    	prettyPrintJson(mappings);
+	    	logger.info("YangApiService: Mappings length = " + lengthOf(mappings));
 
         } catch(Exception e) {
         	e.printStackTrace();
@@ -171,14 +172,12 @@ public class YangApiService {
     }
 
     
-    private void prettyPrintJson(String jsonStr) {
-    	try {
-			ObjectMapper mapper = new ObjectMapper();
-			Object jsonObj = mapper.readValue(jsonStr, Object.class);
-			logger.info("Have criteria object as json: " + mapper.writerWithDefaultPrettyPrinter().writeValueAsString(jsonObj));
-		} catch(Exception e) {
-			e.printStackTrace();
-		}
+    private static int lengthOf(String str) {
+    	return str == null ? 0 : str.length();
+    }
+
+    private static String forLog(String str) {
+    	return str.replaceAll("[\\r\\n]", "_");
     }
     
     private String getSuccessMap(JSONObject jsonObj){

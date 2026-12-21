@@ -2,11 +2,11 @@
 <Configuration status="DEBUG">
     <Appenders>
         <Console name="LogToConsole" target="SYSTEM_OUT">
-            <PatternLayout pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg{nolookups}%n"/>
         </Console>
         <RollingFile name="LogToFile" fileName="logs/app.log" filePattern="logs/app.log-%d{yyyy-MM-dd}-%i.log">
             <PatternLayout>
-                <Pattern>%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n</Pattern>
+                <Pattern>%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg{nolookups}%n</Pattern>
             </PatternLayout>
             <Policies>
               <TimeBasedTriggeringPolicy interval="1"/>

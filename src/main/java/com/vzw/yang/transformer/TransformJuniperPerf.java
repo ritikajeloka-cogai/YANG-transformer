@@ -34,7 +34,6 @@ public class TransformJuniperPerf {
 				for (int i=0; i< kvList.length();i++){
 					JSONObject item = kvList.getJSONObject(i);
 					if (item.getString("key").equals("__prefix__")){
-						logger.info(item.getString("str_value"));
 						currentJSON = buildJsonObject(perfJSON,item.getString("str_value"), null);					
 					}
 					else if (item.getString("key").contains("/")){

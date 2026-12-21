@@ -135,7 +135,6 @@ public class YangTransformer {
 			e.printStackTrace();
 			return (retObj);
 		}
-        logger.info(retObj.toString());
 		logger.info("YangTransformer.transformBaseJson: Exited");
 		return retObj;
 	}

@@ -123,14 +123,14 @@ public class YangTransformer {
     		
     		
     		if (validate) {
-        		prettyPrintJson(yangJsonStr);
+        		logger.info("YangTransformer: Yang JSON length = " + yangJsonStr.length());
         		
     			JsonToYangJsonRequest request = new JsonToYangJsonRequest();
     			request.setTopic(md.getTopic());
     			request.setJsonStr(yangJsonStr);
     			
     			String result = transService.validateYang(request);
-    			logger.info("YangTransformer.convertToYangJson: Validationg result: " + result);
+    			logger.info("YangTransformer.convertToYangJson: Validation result length = " + (result == null ? 0 : result.length()));
     		}
 
     	} while(false);
@@ -168,7 +168,7 @@ public class YangTransformer {
     		JSONObject json = new JSONObject(mappingJsonStr);
     		
     		// display the string
-    		prettyPrintJson(mappingJsonStr);
+    		logger.info("YangTransformer.loadMappingDetails: mapping length = " + mappingJsonStr.length());
     		
             md.setMappingObj(json);
 			logger.info("YangTransformer.loadMappingDetails: mappings loaded");
@@ -185,16 +185,6 @@ public class YangTransformer {
 
     	return rc;
     	
-    }
-    
-    private void prettyPrintJson(String jsonStr) {
-    	try {
-			ObjectMapper mapper = new ObjectMapper();
-			Object jsonObj = mapper.readValue(jsonStr, Object.class);
-			logger.info("Have criteria object as json: " + mapper.writerWithDefaultPrettyPrinter().writeValueAsString(jsonObj));
-		} catch(Exception e) {
-			e.printStackTrace();
-		}
     }
     
     private String loadFile(InputStream in) {
@@ -295,14 +285,14 @@ public class YangTransformer {
     		    		
     		if (validate) {
     			yangJsonStr = resultYangObj.toString();
-        		prettyPrintJson(yangJsonStr);
+        		logger.info("YangTransformer: Yang JSON length = " + yangJsonStr.length());
         		
     			JsonToYangJsonRequest request = new JsonToYangJsonRequest();
     			request.setTopic(md.getTopic());
     			request.setJsonStr(yangJsonStr);
     			
     			String result = transService.validateYang(request);
-    			logger.info("YangTransformer.convertToYangJson: Validationg result: " + result);
+    			logger.info("YangTransformer.convertToYangJson: Validation result length = " + (result == null ? 0 : result.length()));
     		}
     		
     	} while(false);
@@ -344,7 +334,6 @@ public class YangTransformer {
 			e.printStackTrace();
 			return (retObj);
 		}
-        logger.info(retObj.toString());
 		logger.info("YangTransformer.transformBaseJson: Exited");
 		return retObj;
 	}
