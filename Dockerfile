@@ -24,6 +24,6 @@ USER torrera:torrera
 EXPOSE 8082
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
-    CMD wget --no-verbose --tries=1 --spider http://localhost:8082/actuator/health || exit 1
+    CMD wget --no-verbose --tries=1 --spider "http://localhost:${SERVER_PORT:-8082}/actuator/health" || exit 1
 
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
