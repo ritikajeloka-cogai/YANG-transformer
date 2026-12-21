@@ -14,10 +14,6 @@
         </RollingFile>
     </Appenders>
     <Loggers>
-        <Logger name="com.vzw" level="debug" additivity="false">
-            <AppenderRef ref="LogToFile"/>
-            <AppenderRef ref="LogToConsole"/>
-        </Logger>
         <Logger name="com.vzw" level="info" additivity="false">
             <AppenderRef ref="LogToFile"/>
             <AppenderRef ref="LogToConsole"/>
