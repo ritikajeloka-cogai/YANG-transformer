@@ -23,8 +23,8 @@ import com.vzw.yang.data.JsonToYangJsonRequest;
 import com.vzw.yang.transformer.YangTransformer;
 import com.vzw.yang.util.YangTransformerService;
 
-import javax.annotation.PostConstruct;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.annotation.PostConstruct;
+import jakarta.servlet.http.HttpServletRequest;
 
 import java.io.IOException;
 import java.net.URLDecoder;
