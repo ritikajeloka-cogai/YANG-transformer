@@ -4,12 +4,13 @@ Licensed under the terms of the Apache License 2.0 license.  See LICENSE file in
 */
 package com.vzw.yang.test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.io.File;
 import java.io.IOException;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import com.fasterxml.jackson.core.JsonGenerationException;
 import com.fasterxml.jackson.databind.JsonMappingException;
@@ -26,6 +27,7 @@ public class UCSMappersCienaUT {
 	public void test1() {
         try {
           String file = "c:\\vendorC\\poc\\project\\python\\transformer\\CienaUTArray.json";
+          assumeTrue(new File(file).exists(), "Missing fixture: " + file);
           JsonNode root = mapper.readTree(new File(file));
           System.out.println(root.toString());
           YangTransformer transformer = new YangTransformer();
@@ -51,6 +53,7 @@ public class UCSMappersCienaUT {
 	public void test2() {
         try {
             String file = "c:\\vendorC\\poc\\project\\python\\transformer\\CienaUTMeta.json";
+            assumeTrue(new File(file).exists(), "Missing fixture: " + file);
             JsonNode root = mapper.readTree(new File(file));
             System.out.println(root.toString());
             YangTransformer transformer = new YangTransformer();
@@ -76,6 +79,7 @@ public class UCSMappersCienaUT {
 	public void test3() {
         try {
             String file = "c:\\vendorC\\poc\\project\\python\\transformer\\CienaUTMetaAddAttrMissVal.json";
+            assumeTrue(new File(file).exists(), "Missing fixture: " + file);
             JsonNode root = mapper.readTree(new File(file));
             System.out.println(root.toString());
             YangTransformer transformer = new YangTransformer();
@@ -100,6 +104,7 @@ public class UCSMappersCienaUT {
 	public void test4() {
         try {
             String file = "c:\\vendorC\\poc\\project\\python\\transformer\\CienaUTMetaNoAddAttr.json";
+            assumeTrue(new File(file).exists(), "Missing fixture: " + file);
             JsonNode root = mapper.readTree(new File(file));
             System.out.println(root.toString());
             YangTransformer transformer = new YangTransformer();
@@ -124,6 +129,7 @@ public class UCSMappersCienaUT {
 	public void test5() {
         try {
             String file = "c:\\vendorC\\poc\\project\\python\\transformer\\CienaUTMetaNoAddAttr1.json";
+            assumeTrue(new File(file).exists(), "Missing fixture: " + file);
             JsonNode root = mapper.readTree(new File(file));
             System.out.println(root.toString());
             YangTransformer transformer = new YangTransformer();
@@ -148,6 +154,7 @@ public class UCSMappersCienaUT {
 	public void test6() {
         try {
             String file = "c:\\vendorC\\poc\\project\\python\\transformer\\CienaUTMetaNoAddAttr2.json";
+            assumeTrue(new File(file).exists(), "Missing fixture: " + file);
             JsonNode root = mapper.readTree(new File(file));
             System.out.println(root.toString());
             YangTransformer transformer = new YangTransformer();
@@ -172,6 +179,7 @@ public class UCSMappersCienaUT {
 	public void test7() {
         try {
             String file = "c:\\vendorC\\poc\\project\\python\\transformer\\CienaUTMetaNoAddAttr3.json";
+            assumeTrue(new File(file).exists(), "Missing fixture: " + file);
             JsonNode root = mapper.readTree(new File(file));
             System.out.println(root.toString());
             YangTransformer transformer = new YangTransformer();
@@ -196,6 +204,7 @@ public class UCSMappersCienaUT {
 	public void test8() {
         try {
             String file = "c:\\vendorC\\poc\\project\\python\\transformer\\CienaUTMetaNoAddAttr4.json";
+            assumeTrue(new File(file).exists(), "Missing fixture: " + file);
             JsonNode root = mapper.readTree(new File(file));
             System.out.println(root.toString());
             YangTransformer transformer = new YangTransformer();
@@ -220,6 +229,7 @@ public class UCSMappersCienaUT {
 	public void test9() {
         try {
             String file = "c:\\vendorC\\poc\\project\\python\\transformer\\CienaUTObject.json";
+            assumeTrue(new File(file).exists(), "Missing fixture: " + file);
             JsonNode root = mapper.readTree(new File(file));
             System.out.println(root.toString());
             YangTransformer transformer = new YangTransformer();

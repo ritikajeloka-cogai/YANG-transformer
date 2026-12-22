@@ -6,8 +6,8 @@ This directory contains the Java spring-boot json to OpenConfig json transformer
 The jtransformer does require the yang-validator to be running for access to data mappings.   yang-validator can be found here: https://github.com/Verizon/YANG-validator.   When running jtransformer, first start the yang-validator following its intructions.    Then follow the jtransformer instructions below.   There are sample test scripts below as well.    Also added is a swagger UI for testing the validator.    Should the yang-validator need to be started on a separate port, you can inform jtransformer of this port and ip location in pyang.properties.
 
 
-Build
------
+Build (requires Java 21)
+-------------------------
 mvn package
 
 Run
@@ -26,7 +26,7 @@ docker exec -it [value] bash
 
 To test you can use SWAGGER
 ---------------------------
-http://localhost:8082/swagger-ui.html
+http://localhost:8082/swagger-ui/index.html
 
 
 Test Transformations

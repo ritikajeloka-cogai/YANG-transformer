@@ -23,13 +23,14 @@ import com.vzw.yang.data.JsonToYangJsonRequest;
 import com.vzw.yang.transformer.YangTransformer;
 import com.vzw.yang.util.YangTransformerService;
 
-import javax.annotation.PostConstruct;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.annotation.PostConstruct;
+import jakarta.servlet.http.HttpServletRequest;
 
 import java.io.IOException;
 import java.net.URLDecoder;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 
 /**
@@ -85,7 +86,7 @@ public class YangApiService {
 			} while (false);
         } catch(Exception e) {
         	e.printStackTrace();
-        	return getModelMapError(e.getMessage());
+        	return getModelMapError(Objects.toString(e.getMessage(), e.toString()));
         }
         logger.info("YangApiService.jsonToYangJson: Exited");
         

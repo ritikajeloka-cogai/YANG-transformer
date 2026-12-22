@@ -321,7 +321,7 @@ public class YangTransformer {
 					retValue = severity[2].toUpperCase();
 				} else if (convert.equals("convert2")) {
 					Calendar cal = Calendar.getInstance();
-					cal.setTimeInMillis(new Long(retValue));
+					cal.setTimeInMillis(Long.parseLong(retValue));
 					SimpleDateFormat dateFmt = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 					retValue = dateFmt.format(cal.getTime());
 				} else if (convert.equals("map")){
