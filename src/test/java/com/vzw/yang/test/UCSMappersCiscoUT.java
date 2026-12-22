@@ -4,12 +4,13 @@ Licensed under the terms of the Apache License 2.0 license.  See LICENSE file in
 */
 package com.vzw.yang.test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.io.File;
 import java.io.IOException;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import com.fasterxml.jackson.core.JsonGenerationException;
 import com.fasterxml.jackson.databind.JsonMappingException;
@@ -26,6 +27,7 @@ public class UCSMappersCiscoUT {
 	public void test1() {
         try {
             String file = "c:\\vendorC\\poc\\project\\python\\transformer\\CiscoUT.jsonn";
+            assumeTrue(new File(file).exists(), "Missing fixture: " + file);
             JsonNode root = mapper.readTree(new File(file));
             System.out.println(root.toString());
             YangTransformer transformer = new YangTransformer();
@@ -50,6 +52,7 @@ public class UCSMappersCiscoUT {
 	public void test2() {
         try {
             String file = "c:\\vendorC\\poc\\project\\python\\transformer\\CiscoUT.json";
+            assumeTrue(new File(file).exists(), "Missing fixture: " + file);
             JsonNode root = mapper.readTree(new File(file));
             System.out.println(root.toString());
             YangTransformer transformer = new YangTransformer();

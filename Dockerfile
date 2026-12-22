@@ -1,4 +1,4 @@
-FROM openjdk:8-jdk-alpine
+FROM eclipse-temurin:21-jre-alpine
 
 RUN addgroup -S torrera && adduser -S torrera -G torrera
 RUN mkdir logs
