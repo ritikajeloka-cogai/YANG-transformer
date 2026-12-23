@@ -30,6 +30,7 @@ public class Test {
 			HttpURLConnection conn = (HttpURLConnection) url.openConnection();
 			conn.setRequestMethod("POST");
 			conn.setRequestProperty("Accept", "application/json");
+			conn.setRequestProperty("X-API-Key", System.getenv("YANG_API_KEY"));
 			conn.setDoOutput(true);
 
 			conn.getOutputStream().write(request.getBytes());

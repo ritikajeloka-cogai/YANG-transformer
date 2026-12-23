@@ -14,10 +14,19 @@ Run
 ---
 mvn spring-boot:run
 
+Authentication
+--------------
+Every request must send an API key in the `X-API-Key` header. Keys are read from the environment; requests are refused (HTTP 503) until they are set.
+
+* `YANG_API_KEY` - client key for `POST /yangApiService/jsonToYangJson` and `POST /yangApiService/validate`
+* `YANG_ADMIN_KEY` - admin key, required for `POST /yangApiService/reloadMappings`, `GET /yangApiService/getMappingDetails` and Swagger; also accepted on the client endpoints
+
+Mappings may only name base transformers listed in `BaseTransformers` (e.g. `transformer.TransformJuniperAlarm.transform`); mappings naming anything else are rejected.
+
 Build and Run with Docker
 -------------------------
 docker build -t jtransformer .
-docker run --rm -it -p 8088:8082 jtransformer
+docker run --rm -it -p 8088:8082 -e YANG_API_KEY=... -e YANG_ADMIN_KEY=... jtransformer
 
 Access Docker Logs
 ------------------

@@ -1,8 +1,6 @@
 //package com.verizon.eclipse.stream.processor.yang;
 package com.vzw.yang.transformer.ucs;
 
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Hashtable;
@@ -120,22 +118,10 @@ public class YangTransformer {
 	}
 
 	private ObjectNode transformBaseJson(ObjectNode jsonObj, String baseTransformer) {
-		ObjectNode retObj = jsonObj;
-
 		logger.info("YangTransformer.transformBaseJson: Entered");
 
-		String[] moduleClassMethod = baseTransformer.split("\\.");
-		try {
-			Class<?> klas = Class.forName("com.vzw.yang.transformer.ucs." + moduleClassMethod[1]);
+		ObjectNode retObj = BaseTransformers.resolve(baseTransformer).apply(jsonObj);
 
-			Method method = klas.getDeclaredMethod(moduleClassMethod[2], ObjectNode.class);
-			retObj = (ObjectNode) method.invoke(null, jsonObj);
-		} catch (ClassNotFoundException | NoSuchMethodException | SecurityException | IllegalAccessException
-				| IllegalArgumentException | InvocationTargetException e) {
-			e.printStackTrace();
-			return (retObj);
-		}
-        logger.info(retObj.toString());
 		logger.info("YangTransformer.transformBaseJson: Exited");
 		return retObj;
 	}

@@ -8,8 +8,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.LineNumberReader;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -332,19 +330,8 @@ public class YangTransformer {
 	private JSONObject transformBaseJson(JSONObject jsonObj, String baseTransformer) {
 		logger.info("YangTransformer.transformBaseJson: Entered");
 
-		JSONObject retObj = jsonObj;
-		String[] moduleClassMethod = baseTransformer.split("\\.");
-		try {
-			Class<?> klas = Class.forName("com.vzw.yang.transformer." + moduleClassMethod[1]);
+		JSONObject retObj = BaseTransformers.resolve(baseTransformer).apply(jsonObj);
 
-			Method method = klas.getDeclaredMethod(moduleClassMethod[2], JSONObject.class);
-			retObj = (JSONObject) method.invoke(null, jsonObj);
-		} catch (ClassNotFoundException | NoSuchMethodException | SecurityException | IllegalAccessException
-				| IllegalArgumentException | InvocationTargetException e) {
-			e.printStackTrace();
-			return (retObj);
-		}
-        logger.info(retObj.toString());
 		logger.info("YangTransformer.transformBaseJson: Exited");
 		return retObj;
 	}
@@ -769,9 +756,18 @@ public class YangTransformer {
 		for (int i = 0; i < jsonArray.length(); i++) {
 			JSONObject jsonObj = jsonArray.getJSONObject(i);
 			
-			MappingDetail m = new MappingDetail(jsonObj.getString("topic"), null, "true".equals(jsonObj.getString("isEquipmentTopic")) ? true :false);
+			String topic = jsonObj.getString("topic");
+			JSONObject mappingObj = jsonObj.getJSONObject("mappingObj");
+			if (mappingObj.has("basetransformer")
+					&& !com.vzw.yang.transformer.ucs.BaseTransformers.isAllowed(mappingObj.optString("basetransformer", null))) {
+				logger.error("setMappingDetails: rejecting mapping for topic " + com.vzw.yang.transformer.ucs.BaseTransformers.sanitize(topic)
+						+ ": base transformer not allowed: " + com.vzw.yang.transformer.ucs.BaseTransformers.sanitize(mappingObj.optString("basetransformer", null)));
+				continue;
+			}
 
-    		m.setMappingObj(jsonObj.getJSONObject("mappingObj"));
+			MappingDetail m = new MappingDetail(topic, null, "true".equals(jsonObj.getString("isEquipmentTopic")) ? true :false);
+
+    		m.setMappingObj(mappingObj);
 			
 			mappingDetails.add(m);
 		}

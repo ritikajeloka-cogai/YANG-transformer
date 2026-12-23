@@ -147,7 +147,7 @@ public class YangApiService {
 
     }
     
-    @GetMapping(value = "reloadMappings")
+    @PostMapping(value = "reloadMappings")
     public String reloadMappings() {
        
     	String mappings = "";
